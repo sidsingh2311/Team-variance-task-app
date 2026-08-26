@@ -1,19 +1,20 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mysql = require('mysql2/promise');
 
 const app = express();
-const port = 5001;
+const port = process.env.PORT || 5001;
 
 app.use(cors());
 app.use(express.json());
 
 // Database connection
 const pool = mysql.createPool({
-  host: 'localhost',
-  user: 'root', 
-  password: 'Sid@2307sha#', 
-  database: 'task_board',
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root', 
+  password: process.env.DB_PASSWORD || '', 
+  database: process.env.DB_NAME || 'task_board',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
