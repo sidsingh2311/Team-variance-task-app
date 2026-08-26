@@ -45,6 +45,22 @@ app.post('/api/tasks', async (req, res) => {
   }
 });
 
+// PUT update task
+app.put('/api/tasks/:id', async (req, res) => {
+  try {
+    const { status } = req.body;
+    const { id } = req.params;
+    if (!['todo', 'in-progress', 'done'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status' });
+    }
+    await pool.query('UPDATE tasks SET status = ? WHERE id = ?', [status, id]);
+    res.json({ message: 'Task updated successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });

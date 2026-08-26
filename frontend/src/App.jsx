@@ -43,8 +43,17 @@ function App() {
   };
 
   const handleUpdateTask = async (id, status) => {
-    // API logic for update to be implemented
-    setTasks(tasks.map(t => t.id === id ? { ...t, status } : t));
+    try {
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      if (!res.ok) throw new Error('Failed to update task');
+      setTasks(tasks.map(t => t.id === id ? { ...t, status } : t));
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const handleDeleteTask = async (id) => {
