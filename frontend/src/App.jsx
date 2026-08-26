@@ -57,8 +57,15 @@ function App() {
   };
 
   const handleDeleteTask = async (id) => {
-    // API logic for delete to be implemented
-    setTasks(tasks.filter(t => t.id !== id));
+    try {
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      });
+      if (!res.ok) throw new Error('Failed to delete task');
+      setTasks(tasks.filter(t => t.id !== id));
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
