@@ -30,6 +30,21 @@ app.get('/api/tasks', async (req, res) => {
   }
 });
 
+// POST task
+app.post('/api/tasks', async (req, res) => {
+  try {
+    const { title } = req.body;
+    if (!title || title.trim() === '') {
+      return res.status(400).json({ error: 'Title is required' });
+    }
+    const [result] = await pool.query('INSERT INTO tasks (title) VALUES (?)', [title.trim()]);
+    res.status(201).json({ id: result.insertId, title: title.trim(), status: 'todo' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
