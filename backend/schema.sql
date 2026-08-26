@@ -1,15 +1,17 @@
-CREATE DATABASE IF NOT EXISTS task_board;
-USE task_board;
+create database if not exists task_list;
+use task_list;
 
-CREATE TABLE IF NOT EXISTS tasks (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
+
+create table if not exists tasks(
+    id int AUTO_INCREMENT PRIMARY KEY,
+    title varchar(255) not null,
     status ENUM('todo', 'in-progress', 'done') DEFAULT 'todo',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Seed data
-INSERT INTO tasks (title, status) VALUES 
-('Learn React', 'done'),
-('Setup Express', 'in-progress'),
-('Connect MySQL', 'todo');
+
+
+insert into  tasks (title, status) values
+('play football ', 'done'),
+('learn docker', 'in-progress'),
+('learn git and github ', 'todo');
