@@ -3,7 +3,7 @@ const cors = require('cors');
 const mysql = require('mysql2/promise');
 
 const app = express();
-const port = 5000;
+const port = 5001;
 
 app.use(cors());
 app.use(express.json());
@@ -11,8 +11,8 @@ app.use(express.json());
 // Database connection
 const pool = mysql.createPool({
   host: 'localhost',
-  user: 'root', // update with your db user
-  password: '', // update with your db password
+  user: 'root', 
+  password: 'Sid@2307sha#', 
   database: 'task_board',
   waitForConnections: true,
   connectionLimit: 10,

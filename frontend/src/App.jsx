@@ -3,7 +3,7 @@ import AddTask from './components/AddTask';
 import TaskList from './components/TaskList';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/api/tasks';
+const API_URL = 'http://localhost:5001/api/tasks';
 
 function App() {
   const [tasks, setTasks] = useState([]);
